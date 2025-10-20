@@ -795,7 +795,7 @@ def _build_base_data(request, level='error'):
         'timestamp': int(time.time()),
         'environment': SETTINGS['environment'],
         'level': level,
-        'language': 'python %s' % '.'.join(str(x) for x in sys.version_info[:3]),
+        'language': '.'.join(str(x) for x in sys.version_info[:3]) % 'python %s',
         'notifier': SETTINGS['notifier'],
         'uuid': text(uuid.uuid4()),
     }
