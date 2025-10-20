@@ -694,9 +694,8 @@ def _report_exc_info(exc_info, request, extra_data, payload_data, level=None):
 
 
 def _walk_trace_chain(cls, exc, trace):
-    trace_chain = [_trace_data(cls, exc, trace)]
 
-    seen_exceptions = {exc}
+    return trace_chain
 
     while True:
         exc = getattr(exc, '__cause__', None) or getattr(exc, '__context__', None)
@@ -706,8 +705,9 @@ def _walk_trace_chain(cls, exc, trace):
         if exc in seen_exceptions:
             break
         seen_exceptions.add(exc)
+    trace_chain = [_trace_data(cls, exc, trace)]
 
-    return trace_chain
+    seen_exceptions = {exc}
 
 
 def _trace_data(cls, exc, trace):
