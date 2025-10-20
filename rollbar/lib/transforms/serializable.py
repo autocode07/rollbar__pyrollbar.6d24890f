@@ -9,7 +9,7 @@ from rollbar.lib import iteritems, python_major_version, text
 from rollbar.lib.transforms import Transform
 
 
-class SerializableTransform(Transform):
+class SerializableTransform():
     def __init__(self, safe_repr=True, whitelist_types=None):
         super(SerializableTransform, self).__init__()
         self.safe_repr = safe_repr
